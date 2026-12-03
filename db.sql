@@ -13,3 +13,12 @@ create table tb_locais(
     celular varchar(15),
     email varchar(100)
 )
+
+create table tb_compromissos (
+    id serial primary key,
+    contato_id integer not null references tb_contatos(id),
+    local_id integer not null references tb_locais(id),
+    data date not null,
+    hora time not null,
+    observacao varchar(500)
+);
